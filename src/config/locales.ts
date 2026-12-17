@@ -470,13 +470,13 @@ export function formatPremiere(premiere: PremiereData, locale: Locale) {
   if (locale === "zh") {
     // 首演：[日期]由 演出者[於 場地]首演
     let text = date ?? "";
-    text += `由 ${by}`;
+    if (by) text += `由 ${by}`;
     if (venue) text += ` 於 ${venue}`;
-    return `${text} 首演`;
+    return `${text} 首演`.trim();
   }
 
   // Premièred by [performers][ on date][ at venue]
-  let text = `Premièred by ${by}`;
+  let text = by ? `Premièred by ${by}` : "Premièred";
   if (date) text += ` on ${date}`;
   if (venue) text += ` at ${venue}`;
   return text;
