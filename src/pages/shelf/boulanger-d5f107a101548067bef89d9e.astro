@@ -1,0 +1,11 @@
+---
+import { getCollection } from "astro:content";
+import WritingPage from "../writings/[slug].astro";
+
+// Reuse the author's original text, ruby, notes and L/她 switch.
+const [writing] = await getCollection("writings", ({ data }) =>
+  data.slug === "tian-jian-qing-che" && !data.draft
+);
+if (!writing) throw new Error("Missing Boulanger translation");
+---
+<WritingPage writing={writing} />

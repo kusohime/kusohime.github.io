@@ -115,13 +115,12 @@ images from production output. The public RSS feed contains no writing entries.
 採用公開網站的私人區域提示。`src/config/privacy.mjs` 的規則亦將履歷 PDF 及文章／項目專用
 圖片排除於正式產物之外。公開 RSS feed 不包含文章條目。
 
-The unlisted reader at `/shelf/boulanger/` opens an encrypted edition in the
-browser. Keep the full link (including its fragment), original PDF and
-plaintext out of the repository and site navigation. The public files in
-`public/shelf/boulanger/` contain only the reader and encrypted data.
+The unlisted Boulanger link under `/shelf/` renders the original
+`tian-jian-qing-che` writing. Edit that entry to update the page. Keep the
+link out of navigation and feeds. Anyone who has the URL can read it.
 
-`/shelf/boulanger/` 的對照讀本在瀏覽器內解密。請勿將完整網址（含井號後的金鑰）、
-原始 PDF 或明文放進倉庫或網站導覽。`public/shelf/boulanger/` 僅存放閱讀器和密文。
+`/shelf/` 下的布朗熱直連頁沿用《天上隙》原稿及其版式。修改原稿即可更新。
+請勿將網址加入導覽或訂閱源。持有網址者均可閱讀。
 
 ## 4. Content Model / 內容模型
 

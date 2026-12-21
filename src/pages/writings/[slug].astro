@@ -42,6 +42,7 @@ interface Props {
 }
 
 const { writing } = Astro.props;
+const unlisted = Astro.url.pathname.startsWith("/shelf/");
 const blogCategory = writingCategory(writing);
 const { Content } = await render(writing);
 // 中文：若同目录存在 index.zh.md，则正文按站点语言在英文主文与中文正文间切换。
@@ -141,7 +142,7 @@ const unavailableLanguages: ("en" | "zh")[] = !zhEntry && !isMultilingualBody &&
   titleZh={titleZh}
   description={excerpt}
   descriptionZh={excerptZh}
-  noindex={writing.data.draft}
+  noindex={unlisted || writing.data.draft}
   unavailableLanguages={unavailableLanguages}
   showHierarchyBack={false}
 >
@@ -448,7 +449,7 @@ const unavailableLanguages: ("en" | "zh")[] = !zhEntry && !isMultilingualBody &&
       ))}
     </footer>
 
-    {writing.data.comments && <Comments collection="writings" slug={writing.data.slug} />}
+    {!unlisted && writing.data.comments && <Comments collection="writings" slug={writing.data.slug} />}
 
     <nav class="back-link" aria-label="Footer navigation">
       <a href="/writings/">
