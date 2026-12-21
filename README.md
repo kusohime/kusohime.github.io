@@ -115,6 +115,14 @@ images from production output. The public RSS feed contains no writing entries.
 採用公開網站的私人區域提示。`src/config/privacy.mjs` 的規則亦將履歷 PDF 及文章／項目專用
 圖片排除於正式產物之外。公開 RSS feed 不包含文章條目。
 
+The unlisted reader at `/shelf/boulanger/` opens an encrypted edition in the
+browser. Keep the full link (including its fragment), original PDF and
+plaintext out of the repository and site navigation. The public files in
+`public/shelf/boulanger/` contain only the reader and encrypted data.
+
+`/shelf/boulanger/` 的對照讀本在瀏覽器內解密。請勿將完整網址（含井號後的金鑰）、
+原始 PDF 或明文放進倉庫或網站導覽。`public/shelf/boulanger/` 僅存放閱讀器和密文。
+
 ## 4. Content Model / 內容模型
 
 An entry is a folder, a frontmatter block, and a Markdown body.
